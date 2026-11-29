@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>BÉBÉ</title>
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#fff;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  #top{position:fixed;top:14px;left:0;right:0;text-align:center;color:#4f4;font-size:15px;letter-spacing:3px;pointer-events:none}
+  #status{position:fixed;left:0;right:0;top:44px;text-align:center;font-size:clamp(22px,6vw,40px);font-weight:700;pointer-events:none;min-height:1.2em}
+  #stage{position:fixed;left:0;right:0;top:80px;bottom:130px;display:flex;align-items:center;justify-content:center}
+  #baby{width:min(70vw,48vh,320px);height:auto;overflow:visible}
+  #baby.cry{animation:shake .35s infinite}
+  @keyframes shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-3px) rotate(-1.5deg)}75%{transform:translateX(3px) rotate(1.5deg)}}
+  #baby.sleep{animation:breathe 3s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .tear{fill:#6cf;opacity:0}
+  #baby.cry .tear{animation:tear 0.9s infinite}
+  #baby.cry .tear.b{animation-delay:.45s}
+  @keyframes tear{0%{opacity:0;transform:translateY(0)}20%{opacity:.9}100%{opacity:0;transform:translateY(60px)}}
+  #zzz{position:fixed;pointer-events:none;color:#4f4;font-weight:700;font-size:clamp(28px,8vw,56px);opacity:0;transition:opacity .5s;left:50%;top:90px;margin-left:8vw}
+  #zzz.on{opacity:1;animation:zfloat 2.4s ease-in-out infinite}
+  @keyframes zfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+  #foods{position:fixed;left:0;right:0;bottom:0;height:130px;display:flex;justify-content:center;align-items:center;gap:clamp(8px,3vw,22px);background:#0a0a0a;border-top:1px solid #222;padding:0 8px}
+  .food{font-size:clamp(34px,10vw,56px);background:#111;border:2px solid #2a2a2a;border-radius:16px;width:clamp(52px,15vw,80px);height:clamp(52px,15vw,80px);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:#fff}
+  .food:active{border-color:#4f4;transform:scale(.92)}
+  .fly{position:fixed;font-size:44px;pointer-events:none;z-index:5;transition:transform .45s cubic-bezier(.3,.7,.4,1),opacity .45s}
+  #hint{position:fixed;bottom:134px;left:0;right:0;text-align:center;color:#666;font-size:14px;pointer-events:none}
+  #start{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;font-size:22px;color:#4f4;z-index:10;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div id="top"></div>
+<div id="status"></div>
+<div id="stage">
+<svg id="baby" viewBox="0 0 200 220" class="cry">
+  <ellipse cx="100" cy="190" rx="70" ry="28" fill="#2d6b3a"/>
+  <circle cx="100" cy="105" r="75" fill="#f5c9a0"/>
+  <circle cx="28" cy="108" r="14" fill="#f0bb8e"/><circle cx="172" cy="108" r="14" fill="#f0bb8e"/>
+  <path d="M100 32 q-10 -16 6 -22" stroke="#6b4a2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="62" cy="128" r="11" fill="#f2a58c" opacity=".7"/><circle cx="138" cy="128" r="11" fill="#f2a58c" opacity=".7"/>
+  <g id="eyesOpen">
+    <path d="M52 92 q14 -14 28 0" stroke="#3a2a1a" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(8 66 92)"/>
+    <path d="M120 92 q14 -14 28 0" stroke="#3a2a1a" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(-8 134 92)"/>
+    <path d="M54 106 q12 -10 24 0" stroke="#3a2a1a" stroke-width="5" fill="none" stroke-linecap="round" id="eyeL"/>
+    <path d="M122 106 q12 -10 24 0" stroke="#3a2a1a" stroke-width="5" fill="none" stroke-linecap="round" id="eyeR"/>
+  </g>
+  <g id="eyesSleep" style="display:none">
+    <path d="M52 104 q14 10 28 0" stroke="#3a2a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M120 104 q14 10 28 0" stroke="#3a2a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+  <ellipse id="mouthCry" cx="100" cy="150" rx="22" ry="18" fill="#7a2a2a"/>
+  <path id="mouthSleep" d="M90 150 q10 7 20 0" stroke="#7a2a2a" stroke-width="4" fill="none" stroke-linecap="round" style="display:none"/>
+  <path id="mouthEat" d="M88 148 q12 12 24 0 q-12 -5 -24 0" fill="#7a2a2a" style="display:none"/>
+  <ellipse class="tear" cx="66" cy="116" rx="5" ry="8"/>
+  <ellipse class="tear b" cx="134" cy="116" rx="5" ry="8"/>
+</svg>
+</div>
+<div id="zzz">Z z z</div>
+<div id="hint"></div>
+<div id="foods"></div>
+<div id="start">Touche pour commencer<br>(le son démarre au toucher)</div>
+<script>
+(function(){
+"use strict";
+var FOODS=["🍼","🍎","🍌","🥕","🍪","🍞"];
+var state='cry'; // cry | sleep
+var fed=0,timer=null,eatTimer=null,sleepEnd=0;
+var $=function(i){return document.getElementById(i)};
+var baby=$('baby'),statusEl=$('status'),zzz=$('zzz'),top_=$('top'),hint=$('hint'),foodsEl=$('foods');
+var AC=null,master=null,wail=null;
+
+function audio(){
+  if(AC)return;
+  var C=window.AudioContext||window.webkitAudioContext; if(!C)return;
+  AC=new C(); master=AC.createGain(); master.gain.value=0.5; master.connect(AC.destination);
+}
+function startWail(){
+  if(!AC||wail)return;
+  var o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain(),a=AC.createOscillator(),ag=AC.createGain();
+  o.type='sawtooth'; o.frequency.value=520;
+  l.frequency.value=5.5; lg.gain.value=70; l.connect(lg); lg.connect(o.frequency);
+  // pulsing amplitude: cry bursts
+  a.frequency.value=1.1; ag.gain.value=0.08; a.connect(ag); ag.connect(g.gain);
+  g.gain.value=0.1;
+  var f=AC.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1800;
+  o.connect(f); f.connect(g); g.connect(master);
+  o.start(); l.start(); a.start();
+  wail={o:o,l:l,a:a,g:g};
+}
+function stopWail(){
+  if(!wail)return;
+  var w=wail; wail=null;
+  try{w.g.gain.setTargetAtTime(0,AC.currentTime,0.05);}catch(e){}
+  setTimeout(function(){try{w.o.stop();w.l.stop();w.a.stop();}catch(e){}},300);
+}
+function blip(freqs){ // short happy sound
+  if(!AC)return;
+  freqs.forEach(function(fr,i){
+    var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*0.11;
+    o.type='sine';o.frequency.value=fr;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+0.2);
+  });
+}
+
+function show(id,on){ $(id).style.display=on?'':'none'; }
+function setState(s){
+  state=s;
+  baby.classList.toggle('cry',s==='cry');
+  baby.classList.toggle('sleep',s==='sleep');
+  show('eyesOpen',s==='cry'); show('eyesSleep',s==='sleep');
+  show('mouthCry',s==='cry'); show('mouthSleep',s==='sleep'); show('mouthEat',false);
+  zzz.classList.toggle('on',s==='sleep');
+  statusEl.textContent = s==='cry' ? 'Waaaa !' : 'ZZZ';
+  statusEl.style.color = s==='cry' ? '#fff' : '#4f4';
+  hint.textContent = s==='cry' ? 'Donne-lui quelque chose à manger' : 'Chut… il dort';
+  if(s==='cry'){ startWail(); } else { stopWail(); }
+}
+function updateTop(){ top_.textContent = 'REPAS : '+fed; }
+
+function fallAsleep(){
+  setState('sleep');
+  blip([523,659,784]);
+  var d=6000+Math.random()*5000; // 6 to 11 s
+  sleepEnd=Date.now()+d;
+  clearTimeout(timer);
+  timer=setTimeout(wakeUp,d);
+}
+function wakeUp(){
+  setState('cry');
+}
+function feed(emoji,btn){
+  audio(); if(AC&&AC.state==='suspended')AC.resume();
+  // flying food animation
+  var b=btn.getBoundingClientRect(), t=baby.getBoundingClientRect();
+  var el=document.createElement('div'); el.className='fly'; el.textContent=emoji;
+  el.style.left=(b.left+b.width/2-22)+'px'; el.style.top=(b.top+b.height/2-22)+'px';
+  document.body.appendChild(el);
+  var dx=(t.left+t.width/2)-(b.left+b.width/2), dy=(t.top+t.height*0.68)-(b.top+b.height/2);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    el.style.transform='translate('+dx+'px,'+dy+'px) scale(.6) rotate(200deg)';
+  });});
+  setTimeout(function(){
+    el.style.opacity='0'; setTimeout(function(){el.remove()},300);
+    if(state==='cry'){
+      fed++; updateTop();
+      show('mouthCry',false); show('mouthEat',true);
+      blip([440,520]);
+      clearTimeout(eatTimer);
+      eatTimer=setTimeout(fallAsleep,700);
+    } else {
+      // already asleep: food just bounces, nothing changes
+      statusEl.textContent='ZZZ (il dort)';setTimeout(function(){if(state==='sleep')statusEl.textContent='ZZZ'},1200);
+    }
+  },460);
+}
+FOODS.forEach(function(f){
+  var b=document.createElement('button'); b.className='food'; b.textContent=f; b.setAttribute('aria-label','Nourriture '+f);
+  b.addEventListener('click',function(){feed(f,b)});
+  foodsEl.appendChild(b);
+});
+$('start').addEventListener('click',function(){
+  audio(); if(AC&&AC.state==='suspended')AC.resume();
+  $('start').style.display='none';
+  setState('cry');
+});
+updateTop(); setState('cry'); stopWail();
+window.__bebe={get state(){return state},get fed(){return fed},get wailing(){return !!wail},get sleepEnd(){return sleepEnd}};
+})();
+</script>
+</body>
+</html>
